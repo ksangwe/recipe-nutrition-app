@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe &amp; Nutrition Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Recipe &amp; Nutrition Finder</h1>
+        <p>Search real recipes and compare their nutrition at a glance.</p>
+    </header>
+
+    <main>
+        <!-- Search + filter controls -->
+        <section class="controls">
+            <div class="field">
+                <label for="query">Search</label>
+                <input type="text" id="query" placeholder="e.g. chicken, pasta, salad">
+            </div>
+
+            <div class="field">
+                <label for="diet">Diet</label>
+                <select id="diet">
+                    <option value="">Any</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="gluten free">Gluten Free</option>
+                    <option value="ketogenic">Ketogenic</option>
+                    <option value="paleo">Paleo</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="maxCalories">Max calories</label>
+                <input type="number" id="maxCalories" min="0" placeholder="e.g. 600">
+            </div>
+
+            <div class="field">
+                <label for="sort">Sort by</label>
+                <select id="sort">
+                    <option value="">Relevance</option>
+                    <option value="calories">Calories</option>
+                    <option value="time">Prep time</option>
+                </select>
+            </div>
+
+            <button id="searchBtn" type="button">Search</button>
+        </section>
+
+        <!-- Status messages (loading, errors, empty results) -->
+        <p id="status" class="status" role="status"></p>
+
+        <!-- Results appear here -->
+        <section id="results" class="results"></section>
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            Recipe data provided by
+            <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener">Spoonacular</a>.
+        </p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
