@@ -73,10 +73,16 @@ python app.py
 
 Open http://127.0.0.1:5000 in your browser.
 
-## Deployment (Web Servers + Load Balancer)
+### Deployment status
 
-The application is deployed on two web servers (Web01 and Web02) behind a load
-balancer (Lb01).
+The application was fully developed and tested locally, and the complete source
+code is available in this repository. The deployment to the provided web servers
+(Web01 and Web02) and the load balancer (Lb01) could not be completed due to an
+SSH access issue: the servers returned "Permission denied (publickey)" on every
+connection attempt, even though my public SSH key is saved in my intranet profile
+and a soft reboot of the servers was performed. This access issue was reported to
+my facilitator. As a result, the deployment and load balancer steps described
+above document the intended process, but the live deployed URL is not available.
 
 ### On each web server (Web01 and Web02)
 
@@ -111,4 +117,7 @@ recipe-nutrition-app/
 
 ## Demo Video
 
-*(Link to be added.)*
+Watch the demo (local application walkthrough): https://youtu.be/uhMv_NunIuI
+
+The video demonstrates search, diet and calorie filtering, sorting, the nutrition
+display, and error handling in the local application.
